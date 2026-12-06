@@ -1,0 +1,319 @@
+/* ==========================================================================
+   Katre · kâğıt menü + Sevgililer / Anneler Günü açılışları
+   ========================================================================== */
+
+/* ---------- Vitrin başındaki düğme ---------- */
+.kagit-ac {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px auto 22px;
+  min-height: 52px;
+  padding: 8px 22px 8px 16px;
+  border: 1px solid rgba(var(--altin-rgb, 201, 164, 92), .55);
+  border-radius: 999px;
+  background: var(--yuzey);
+  color: var(--yuzey-yazi, var(--yazi));
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 6px 18px -12px rgba(var(--golge-rgb, 46, 34, 32), .45);
+  transition: transform 150ms var(--egri, ease), border-color 300ms ease, box-shadow 300ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.kagit-ac:active { transform: scale(.985); }
+.kagit-ac .ikon { width: 24px; height: 24px; color: var(--yuzey-vurgu, var(--bakir)); flex: none; }
+.kagit-ac-metin { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; text-align: left; }
+.kagit-ac-ana { font-family: var(--serif); font-size: 1.22rem; font-weight: 600; }
+.kagit-ac-alt { font-family: var(--sans); font-size: .8rem; color: var(--yuzey-soluk, var(--yazi-soluk)); letter-spacing: .02em; }
+
+/* ---------- Kâğıt pencere ---------- */
+.kagit {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 64px) 12px calc(env(safe-area-inset-bottom, 0px) + 14px);
+}
+.kagit[hidden] { display: none; }
+html.kagit-acik, html.kagit-acik body { overflow: hidden; }
+
+.kagit-ort {
+  position: absolute;
+  inset: 0;
+  background: rgba(var(--ort-rgb, 30, 20, 16), .62);
+  opacity: 0;
+  transition: opacity 380ms ease;
+}
+.kagit.acik .kagit-ort { opacity: 1; }
+
+.kagit-yaprak {
+  position: relative;
+  width: min(100%, 440px);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: #2E2220;
+  /* krem kâğıt: hafif doku + kenarda sıcak gölge */
+  background-color: #FBF4E9;
+  background-image:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(140% 120% at 50% 100%, rgba(166, 120, 80, .10), rgba(166, 120, 80, 0) 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .28 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
+  border-radius: 3px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .7) inset,
+    0 0 0 1px rgba(143, 79, 50, .10),
+    0 30px 60px -24px rgba(0, 0, 0, .55),
+    0 10px 20px -12px rgba(0, 0, 0, .35);
+  opacity: 0;
+  transform: translateY(26px) rotate(-1.4deg);
+  transform-origin: 50% 100%;
+  transition: opacity 380ms ease, transform 460ms var(--egri, cubic-bezier(.2, .7, .2, 1));
+  outline: none;
+}
+.kagit.acik .kagit-yaprak { opacity: 1; transform: none; }
+
+/* ince altın iç çerçeve (kâğıt menü baskısı) */
+.kagit-yaprak::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(201, 164, 92, .55);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.kagit-kapat {
+  position: absolute;
+  top: -54px;
+  right: 0;
+  z-index: 2;
+}
+
+.kagit-ic {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 30px 30px 26px;
+}
+
+.kagit-bas { text-align: center; padding: 4px 0 8px; }
+.kagit-logo { display: block; width: 66px; height: auto; margin: 0 auto 8px; }
+.kagit-baslik {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 2.1rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #8F4F32;
+  line-height: 1.05;
+}
+.kagit-yer { margin: 6px 0 0; font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: #6E5A50; }
+.kagit-cizgi {
+  display: block;
+  width: 120px;
+  height: 9px;
+  margin: 12px auto 0;
+  background:
+    linear-gradient(#C9A45C, #C9A45C) left 50% / calc(50% - 9px) 1px no-repeat,
+    linear-gradient(#C9A45C, #C9A45C) right 50% / calc(50% - 9px) 1px no-repeat,
+    radial-gradient(circle, #C9A45C 2.2px, transparent 2.7px) center / 9px 9px no-repeat;
+}
+
+.kagit-bolum { margin-top: 20px; }
+.kagit-bolum-ad {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.28rem;
+  color: #8F4F32;
+  letter-spacing: .02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.kagit-bolum-ad::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(143, 79, 50, .22);
+}
+.kagit-liste { list-style: none; margin: 0; padding: 0; }
+.kagit-satir {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 4px;
+  -webkit-tap-highlight-color: transparent;
+}
+.kagit-satir:active { background: rgba(143, 79, 50, .06); }
+.kagit-ad { font-family: var(--sans); font-size: 1rem; line-height: 1.3; flex: 0 1 auto; }
+.kagit-nokta {
+  flex: 1 1 18px;
+  min-width: 18px;
+  align-self: flex-end;
+  margin-bottom: .32em;
+  border-bottom: 1.5px dotted rgba(110, 90, 80, .45);
+}
+.kagit-fiyat {
+  flex: none;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.12rem;
+  white-space: nowrap;
+  color: #2E2220;
+}
+.kagit-fiyat--yok { color: #A68470; font-weight: 500; }
+.kagit-yildiz { font-family: var(--sans); font-size: .7em; color: #A68470; margin-left: 1px; }
+
+.kagit-alt {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(143, 79, 50, .18);
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: .98rem;
+  line-height: 1.4;
+  color: #6E5A50;
+}
+.kagit-alt p { margin: 4px 0; }
+.kagit-saat { font-style: normal; font-family: var(--sans); font-size: .9rem; font-weight: 600; color: #8F4F32; letter-spacing: .02em; }
+
+@media (max-width: 370px) {
+  .kagit-ic { padding: 28px 22px 22px; }
+  .kagit-baslik { font-size: 1.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kagit-yaprak { transform: none; transition: opacity 160ms linear; }
+  .kagit-ort { transition: opacity 160ms linear; }
+  .kagit-ac { transition: none; }
+}
+
+/* ==========================================================================
+   Sevgililer Günü ve Anneler Günü açılışı: mekânın kendi yazılı pastası
+   ========================================================================== */
+[data-tema="sevgililer"] .acilis-gorsel::after,
+[data-tema="anneler"] .acilis-gorsel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-position: 50% 42%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  animation: kgt-belir 900ms var(--egri, ease) both;
+}
+/* Üstte düz renk (logo ve mesaj sakin bir zeminde), pasta aşağıda vitrindeki gibi */
+[data-tema="sevgililer"] .acilis-gorsel::after,
+[data-tema="anneler"] .acilis-gorsel::after {
+  background-size: 100% 100%, 100% auto;
+  background-position: 0 0, 50% 100%;
+}
+[data-tema="sevgililer"] .acilis-gorsel::after {
+  background-color: #3A1218;
+  background-image:
+    linear-gradient(to bottom, #3A1218 0%, #3A1218 44%, rgba(58, 18, 24, .6) 58%, rgba(58, 18, 24, 0) 74%),
+    url("../img/tema/acilis-sevgililer-1600.webp");
+}
+[data-tema="anneler"] .acilis-gorsel::after {
+  background-color: #5E2F36;
+  background-image:
+    linear-gradient(to bottom, #5E2F36 0%, #5E2F36 44%, rgba(94, 47, 54, .6) 58%, rgba(94, 47, 54, 0) 74%),
+    url("../img/tema/acilis-anneler-1600.webp");
+}
+@media (min-aspect-ratio: 3/4) {
+  [data-tema="sevgililer"] .acilis-gorsel::after,
+  [data-tema="anneler"] .acilis-gorsel::after { background-size: 100% 100%, 70% auto; }
+}
+@keyframes kgt-belir { from { opacity: 0; } to { opacity: 1; } }
+
+/* Sevgililer: hediye kartı gibi çift altın çerçeve */
+[data-tema="sevgililer"] .acilis-perde::before {
+  content: "";
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  border: 1px solid rgba(226, 196, 128, .78);
+  outline: 1px solid rgba(226, 196, 128, .42);
+  outline-offset: -7px;
+  border-radius: 3px;
+  animation: kgt-belir 1200ms 300ms var(--egri, ease) both;
+}
+
+/* Anneler Günü: açılışın alt kenarı dantel gibi sayfaya karışır */
+[data-tema="anneler"] .acilis-perde::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 26px;
+  background:
+    radial-gradient(circle at 50% 100%, var(--zemin) 9px, transparent 9.6px) 0 100% / 20px 12px repeat-x,
+    radial-gradient(circle, var(--zemin) 2.2px, transparent 2.8px) 10px 6px / 20px 10px repeat-x;
+  opacity: .96;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tema="sevgililer"] .acilis-gorsel::after,
+  [data-tema="anneler"] .acilis-gorsel::after,
+  [data-tema="sevgililer"] .acilis-perde::before { animation: none; }
+}
+
+/* Özel gün açılışında pasta görünsün: alttaki koyu geçiş hafif */
+[data-tema="sevgililer"] .acilis-perde,
+[data-tema="anneler"] .acilis-perde {
+  background:
+    linear-gradient(to top, rgba(var(--perde-rgb), .6) 0%, rgba(var(--perde-rgb), .18) 26%, rgba(var(--perde-rgb), 0) 44%);
+}
+
+/* Denetim 05.12: listede "Örnek fiyat" her satırda tekrar etmesin (not bölüm sonunda ve pencerede) */
+.urun .fiyat-ornek { display: none; }
+.fiyat-sor { font-family: var(--serif); font-style: italic; font-size: .95rem; color: var(--yuzey-soluk, var(--yazi-soluk)); white-space: nowrap; }
+/* Sevgililer: kalpli pasta biraz küçük ve altta; üst yazılar sakin zeminde kalsın */
+[data-tema="sevgililer"] .acilis-gorsel::after {
+  background-size: 100% 100%, 78% auto;
+  background-position: 0 0, 50% 100%;
+  background-image:
+    linear-gradient(to bottom, #3A1218 0%, #3A1218 54%, rgba(58, 18, 24, .5) 66%, rgba(58, 18, 24, 0) 80%),
+    url("../img/tema/acilis-sevgililer-1600.webp");
+}
+
+/* ==========================================================================
+   Açılış koreografisi: önce damla tam ekranda oynar, sonra açılış kısalır
+   ve sayfa (öneri, vitrin) aşağıdan yumuşakça gelir
+   ========================================================================== */
+html.giris, html.giris body { overflow: hidden; }
+.acilis { transition: height 900ms var(--egri, cubic-bezier(.2, .7, .2, 1)); }
+html.giris .acilis { height: 100vh; height: 100svh; }
+.acilis-alt { transition: opacity 600ms ease 350ms, transform 700ms var(--egri, ease) 350ms; }
+html.giris .acilis-alt { opacity: 0; transform: translateY(12px); }
+#ana > .icerik, #ana > .alt-bilgi {
+  transition: opacity 700ms ease 250ms, transform 900ms var(--egri, ease) 250ms;
+}
+html.giris #ana > .icerik, html.giris #ana > .alt-bilgi { opacity: 0; transform: translateY(28px); }
+@media (prefers-reduced-motion: reduce) {
+  .acilis, .acilis-alt, #ana > .icerik, #ana > .alt-bilgi { transition: none; }
+}
+
+/* Sade görünüm: kartlardaki altın iç çerçeve ve başlık altı elmaslı çizgi yok */
+.kart-cerceve { display: none !important; }
+.bolum-bas .ayrac, .ayrac { display: none !important; }
+/* Açılışta yer adı ve "açık/kapalı" yazısı damladan sonra gelir */
+.acilis-yer, .acilis .durum { transition: opacity 600ms ease 150ms, transform 700ms var(--egri, ease) 150ms; }
+html.giris .acilis-yer, html.giris .acilis .durum { opacity: 0; transform: translateY(8px); }

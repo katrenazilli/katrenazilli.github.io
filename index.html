@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="tr" data-zaman="gunduz" data-tema="yok">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Katre Butik Pastane · Menü (tasarım önizlemesi)">
+  <meta property="og:description" content="Uzun Çarşı · Nazilli — telefon menüsü tasarım önizlemesi">
+  <meta property="og:image" content="onizleme.jpg">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Katre Butik Pastane · Menü</title>
+  <meta name="description" content="Katre Butik Pastane QR menüsü: ürünler, fiyatlar, içerik, kalori ve alerjen bilgileri. Uzun Çarşı · Nazilli.">
+  <meta name="theme-color" id="tema-rengi" content="#F9EFE5" data-gunduz="#F9EFE5" data-aksam="#1E1714">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="img/logo-240.webp" type="image/webp">
+
+  <!-- Erken durum: js sınıfı, doğrudan ekran adresi, İstanbul saatine göre gündüz/akşam
+       tahmini, önizleme seçimi, damla kancası. Kesin karar app.js'tedir.
+       Stil dosyasından önce durur ki onu beklemesin. -->
+  <script>
+    (function () {
+      var k = document.documentElement;
+      k.className += " js";
+      var ekranla = false;
+
+      // Doğrudan ekran adresi (#b-pastalar, #mutfak-ekran …): ekran animasyonsuz açık başlar,
+      // ana ekran gizli bekler, damla oynamaz
+      try {
+        ekranla = /^#(b-[a-z0-9-]+|mutfak-ekran|ozel-ekran|ziyaret-ekran)$/.test(location.hash || "");
+        if (ekranla) {
+          k.className += " ekran-ilk ana-gizli";
+          // app.js hiç gelmezse 4 sn sonra ana ekrana dön
+          setTimeout(function () {
+            var K = window.Katre;
+            if (!K || !K.hazir || typeof K.ekranAc !== "function") {
+              k.classList.remove("ekran-ilk");
+              k.classList.remove("ana-gizli");
+            }
+          }, 4000);
+        }
+      } catch (e) {}
+
+      try {
+        // İstanbul: UTC+3 (yaz saati yok)
+        var t = new Date(Date.now() + 3 * 36e5);
+        var s = t.getUTCHours(), a = t.getUTCMonth();
+        var esik = (a >= 9 || a <= 2) ? 17 : 19;
+        var z = (s >= esik || s < 7) ? "aksam" : "gunduz";
+        try {
+          if (!/[?&]onizleme=0(&|$)/.test(location.search)) {
+            var o = sessionStorage.getItem("katre:onizleme");
+            if (o === "gunduz" || o === "aksam") z = o;
+            else if (o === "yilbasi" || o === "sevgililer" || o === "anneler") k.setAttribute("data-tema", o);
+          }
+        } catch (e1) {}
+        k.setAttribute("data-zaman", z);
+        var m = document.getElementById("tema-rengi");
+        if (m) m.setAttribute("content", m.getAttribute("data-" + z));
+      } catch (e) {}
+
+      try {
+        // Damla açılışı oturumda bir kez: logo, imza.js gelene kadar gizli bekler
+        var az = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!ekranla && !az && !sessionStorage.getItem("katre:damla")) {
+          k.className += " damla-bekliyor giris";
+          // Güvence: imza.js gelmezse açılış 5 sn sonra kendiliğinden açılır
+          setTimeout(function () { k.classList.remove("giris"); }, 5000);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preload" href="fonts/CormorantGaramond-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Açılış koreografisi ilk boyamadan itibaren doğru dursun (kagit.css yüklenmeden önce) */
+    html.giris, html.giris body { overflow: hidden; }
+    html.giris .acilis { height: 100vh; height: 100svh; }
+    html.giris .icerik, html.giris .alt-bilgi, html.giris .acilis-alt,
+    html.giris .acilis-yer, html.giris .acilis .durum { opacity: 0; }
+  </style>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/temalar.css">
+  <link rel="stylesheet" href="css/kagit.css">
+
+  <script defer src="veri/katre.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/imza.js"></script>
+  <script defer src="js/temalar.js"></script>
+  <script defer src="js/kagit.js"></script>
+</head>
+<body>
+  <div class="masa-zemin" aria-hidden="true"></div>
+
+  <div class="sutun" id="sutun">
+
+    <!-- =====================================================================
+         1. ANA EKRAN: kısa, bir-iki kaydırmada biter (sayfanın kendi kaydırması)
+         ===================================================================== -->
+    <div id="ana" class="ana">
+      <a class="atla" href="#vitrin">Menüye atla</a>
+
+      <!-- A. AÇILIŞ -->
+      <header id="acilis" class="acilis">
+        <div id="acilis-gorsel" class="acilis-gorsel" aria-hidden="true"></div>
+        <div class="acilis-perde" aria-hidden="true"></div>
+        <div class="acilis-icerik">
+          <h1 class="gorunmez">Katre Butik Pastane</h1>
+          <div id="acilis-logo" class="acilis-logo"></div>
+          <p class="acilis-yer"></p>
+          <p id="acilis-durum" class="durum" role="status" aria-live="polite"></p>
+        </div>
+        <div class="acilis-alt">
+          <button type="button" class="dugme dugme--acilis acilis-dugme" data-git="vitrin">Menüyü gör</button>
+          <span class="acilis-ok" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+      </header>
+
+      <main id="icerik" class="icerik">
+        <!-- B. GÜNÜN ÖNERİSİ (veri yoksa gizli kalır) -->
+        <section id="oneri" class="oneri" aria-label="Günün önerisi" hidden></section>
+
+        <!-- C. VİTRİN: bölüm kartları; karta dokununca bölüm ekranı açılır.
+             kagit.js "Kâğıt menü" düğmesini .bolum-bas'ın hemen altına ekler. -->
+        <section id="vitrin" class="vitrin" aria-labelledby="vitrin-baslik"></section>
+
+        <!-- D. BİZİ TANIYIN: Açık mutfak · Size özel pasta · Ziyaret (her biri kendi ekranını açar) -->
+        <section id="tanitim" class="tanitim" aria-labelledby="tanitim-baslik" hidden></section>
+      </main>
+
+      <!-- I. ALT BİLGİ -->
+      <footer id="alt-bilgi" class="alt-bilgi"></footer>
+
+      <!-- J. ÖNİZLEME ŞERİDİ (?onizleme=0 ise gizli kalır) -->
+      <div id="onizleme" class="onizleme" hidden></div>
+    </div>
+
+    <!-- =====================================================================
+         2. EKRANLAR: ana ekranın üstüne sağdan açılan tam ekran katman
+         Adresler: #b-<bölüm id> · #mutfak-ekran · #ozel-ekran · #ziyaret-ekran
+         (Bu adlarla öğe id'si YOK: tarayıcı kendiliğinden kaydırmasın.)
+         ===================================================================== -->
+    <div id="ekran" class="ekran" data-ekran="">
+      <div class="ekran-ort" aria-hidden="true"></div>
+      <div class="ekran-kutu" role="dialog" aria-modal="true" aria-labelledby="ekran-ad" tabindex="-1">
+        <div class="ekran-ust">
+          <div class="ekran-cubuk">
+            <button type="button" class="ekran-geri" aria-label="Vitrine dön">
+              <svg class="ekran-geri-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Vitrin</span>
+            </button>
+            <p id="ekran-ad" class="ekran-ad"></p>
+            <span class="ekran-bosluk" aria-hidden="true"></span>
+          </div>
+          <!-- Bölüm yongaları (yalnız bölüm ekranında görünür) -->
+          <nav id="ekran-yongalar" class="ekran-yongalar" aria-label="Menü bölümleri"></nav>
+        </div>
+
+        <div id="ekran-kaydir" class="ekran-kaydir">
+          <div id="ekran-icerik" class="ekran-icerik">
+            <!-- Bölüm ekranı: her bölüm için bir section; yalnız etkin olan görünür -->
+            <div id="ekran-bolum" class="ekran-sayfa ekran-bolum" hidden></div>
+
+            <!-- F. AÇIK MUTFAK -->
+            <section id="mutfak" class="ekran-sayfa mutfak" aria-labelledby="mutfak-baslik" hidden></section>
+
+            <!-- G. SİZE ÖZEL PASTA -->
+            <section id="ozel-pasta" class="ekran-sayfa ozel" aria-labelledby="ozel-baslik" hidden></section>
+
+            <!-- H. ZİYARET (temalar.js başlığın altına küçük not ekler) -->
+            <section id="ziyaret" class="ekran-sayfa ziyaret" aria-labelledby="ziyaret-baslik" hidden></section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- E. ÜRÜN PANELİ -->
+  <div id="panel" class="panel" hidden>
+    <div class="panel-ort" data-kapat="panel"></div>
+    <div class="panel-kutu" role="dialog" aria-modal="true" aria-labelledby="panel-baslik" tabindex="-1">
+      <div class="panel-tutamac" aria-hidden="true"><span class="panel-tutamac-cizgi"></span></div>
+      <button type="button" class="kapat-dugme panel-kapat" aria-label="Ürün penceresini kapat">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="panel-icerik"></div>
+      <div class="panel-alt"></div>
+    </div>
+  </div>
+
+  <!-- H. YORUM PENCERESİ -->
+  <div id="yorum-pencere" class="pencere" hidden>
+    <div class="pencere-ort" data-kapat="pencere"></div>
+    <div class="pencere-kutu" role="dialog" aria-modal="true" aria-labelledby="yorum-baslik" tabindex="-1">
+      <button type="button" class="kapat-dugme pencere-kapat" aria-label="Yorum penceresini kapat">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="pencere-icerik"></div>
+    </div>
+  </div>
+
+  <noscript>
+    <p class="js-yok">Menüyü görebilmek için tarayıcınızda JavaScript'i açmanız gerekiyor.</p>
+  </noscript>
+</body>
+</html>
