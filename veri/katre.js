@@ -15,7 +15,7 @@ window.KATRE = {
   "yorum_yaz_url": "https://search.google.com/local/writereview?placeid=ChIJJz57IcG4uBQRYzZCEE9S4mQ",
   "yorumlari_gor_url": "https://www.google.com/maps/search/?api=1&query=Katre%20Butik%20Pastane%20Nazilli&query_place_id=ChIJJz57IcG4uBQRYzZCEE9S4mQ",
   "google_puan": 4.2,
-  "yorum_sayisi": 198,
+  "yorum_sayisi": 201,
   "logo": "img/logo",
   "logo_acik": "img/logo-acik"
  },
