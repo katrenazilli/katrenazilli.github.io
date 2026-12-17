@@ -63,14 +63,14 @@ window.KATRE = {
  },
  "gunun_onerisi": {
   "urun_id": "cay-simit",
-  "baslik": "Günün önerisi",
-  "not": "Sabahın ilk çayı, çıtır simitle."
+  "baslik": "Önerimiz",
+  "not": "Demli çay, çıtır simitle."
  },
  "bolumler": [
   {
    "id": "kahvalti",
    "ad": "Kahvaltı",
-   "kisa": "Üst katımızda, güne güzel bir başlangıç",
+   "kisa": "Güne güzel bir başlangıç",
    "gorsel": "img/bolum/kahvalti"
   },
   {
@@ -82,7 +82,7 @@ window.KATRE = {
   {
    "id": "pogaca-borek",
    "ad": "Poğaça ve Börek",
-   "kisa": "Tuzlu, sıcak, el yapımı",
+   "kisa": "Sıcak, el yapımı",
    "gorsel": "img/bolum/pogaca-borek"
   },
   {
@@ -100,7 +100,7 @@ window.KATRE = {
   {
    "id": "sutlu-tatlilar",
    "ad": "Sütlü Tatlılar",
-   "kisa": "Kavanozda, hafif ve serin",
+   "kisa": "Serin, sütlü lezzetler",
    "gorsel": "img/bolum/sutlu-tatlilar"
   },
   {
@@ -127,7 +127,7 @@ window.KATRE = {
    "id": "kahvalti",
    "bolum": "kahvalti",
    "ad": "Kahvaltı",
-   "aciklama": "Üst katımızda kahvaltı. İçeriği ve fiyatı işletmeden eklenecek.",
+   "aciklama": "Kahvaltı seçenekleri ve fiyatı için kasaya sorabilirsiniz.",
    "fiyat": {
     "deger": null,
     "yazi": "Fiyat için sorun"
@@ -473,7 +473,7 @@ window.KATRE = {
     "tur": "ornek",
     "birim": "porsiyon"
    },
-   "gorsel": "img/urun/kiymali-borek",
+   "gorsel": null,
    "etiket": null,
    "besin": {
     "porsiyon": "1 dilim (yaklaşık 150 g)",
@@ -513,7 +513,8 @@ window.KATRE = {
    "alerjen": [
     "gluten",
     "süt",
-    "yumurta"
+    "yumurta",
+    "sert kabuklu meyve"
    ],
    "mevsim": false
   },
@@ -530,7 +531,7 @@ window.KATRE = {
    "gorsel": "img/urun/cikolatali-cilekli",
    "etiket": null,
    "besin": {
-    "porsiyon": "1 adet (yaklaşık 120 g)",
+    "porsiyon": "1 dilim (yaklaşık 120 g)",
     "kcal": 352,
     "yag": 15,
     "seker": 39,
@@ -557,7 +558,7 @@ window.KATRE = {
    "gorsel": "img/urun/cikolatali-meyveli-adet",
    "etiket": null,
    "besin": {
-    "porsiyon": "1 adet (yaklaşık 120 g)",
+    "porsiyon": "1 dilim (yaklaşık 120 g)",
     "kcal": 358,
     "yag": 15,
     "seker": 40,
@@ -584,7 +585,7 @@ window.KATRE = {
    "gorsel": "img/urun/cikolatali-muzlu",
    "etiket": null,
    "besin": {
-    "porsiyon": "1 adet (yaklaşık 120 g)",
+    "porsiyon": "1 dilim (yaklaşık 120 g)",
     "kcal": 363,
     "yag": 15,
     "seker": 40,
@@ -611,7 +612,7 @@ window.KATRE = {
    "gorsel": "img/urun/karisik-meyveli",
    "etiket": null,
    "besin": {
-    "porsiyon": "1 adet (yaklaşık 120 g)",
+    "porsiyon": "1 dilim (yaklaşık 120 g)",
     "kcal": 326,
     "yag": 15,
     "seker": 29,
@@ -660,7 +661,7 @@ window.KATRE = {
    "aciklama": "Çikolata ve taze meyvelerin uyumu; özel günler ya da tatlı mola için.",
    "fiyat": {
     "deger": null,
-    "yazi": "Bütün pasta · sorun"
+    "yazi": "Bütün pasta · fiyatı sorun"
    },
    "gorsel": "img/urun/cikolatali-meyveli-butun",
    "etiket": null,
@@ -687,7 +688,7 @@ window.KATRE = {
    "aciklama": "Taze ve rengârenk meyvelerle süslenmiş, hafif.",
    "fiyat": {
     "deger": null,
-    "yazi": "Bütün pasta · sorun"
+    "yazi": "Bütün pasta · fiyatı sorun"
    },
    "gorsel": "img/urun/meyveli-yas-pasta",
    "etiket": null,
@@ -855,7 +856,7 @@ window.KATRE = {
    "gorsel": "img/urun/profiterol",
    "etiket": null,
    "besin": {
-    "porsiyon": "1 kâse (yaklaşık 150 g)",
+    "porsiyon": "1 kavanoz (yaklaşık 150 g)",
     "kcal": 335,
     "yag": 24,
     "seker": 11,
@@ -882,7 +883,7 @@ window.KATRE = {
    "gorsel": "img/urun/magnolya",
    "etiket": null,
    "besin": {
-    "porsiyon": "1 kâse (yaklaşık 190 g)",
+    "porsiyon": "1 kavanoz (yaklaşık 190 g)",
     "kcal": 354,
     "yag": 18,
     "seker": null,
@@ -909,7 +910,7 @@ window.KATRE = {
    "gorsel": "img/urun/cilekli-cup",
    "etiket": null,
    "besin": {
-    "porsiyon": "1 kâse (yaklaşık 180 g)",
+    "porsiyon": "1 kavanoz (yaklaşık 180 g)",
     "kcal": 284,
     "yag": 14,
     "seker": null,
@@ -1121,8 +1122,7 @@ window.KATRE = {
   "gorseller": [
    "img/ozel/1",
    "img/ozel/2",
-   "img/ozel/3",
-   "img/ozel/4"
+   "img/ozel/3"
   ],
   "not": "Örnek tasarımlar"
  },
@@ -1143,7 +1143,8 @@ window.KATRE = {
  "notlar": {
   "ornek_fiyat": "Örnek fiyat",
   "fiyat_notu": "Fiyatlar örnektir; işletmenin güncel fiyatlarıyla değişecektir.",
-  "yasal": "Basılı fiyat listesi ve içerik/alerjen bilgisi isteyen misafirimize verilir."
+  "yasal": "Basılı fiyat listesi ve içerik/alerjen bilgisi isteyen misafirimize verilir.",
+  "atif": "Bazı fotoğraflar temsilîdir. Wikimedia Commons: E4024, Samizambak, JIP, Nevit Dilmen, Mitchellhobbs (CC BY-SA); Evian Pepper (kamu malı); Andy Li (CC0)."
  },
  "temalar": {
   "yilbasi": {

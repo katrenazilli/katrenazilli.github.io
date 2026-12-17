@@ -195,6 +195,8 @@
     setTimeout(function () {
       if (!root.classList.contains("giris")) return;
       root.classList.remove("giris");
+      root.classList.add("giris-gecis");
+      setTimeout(function () { root.classList.remove("giris-gecis"); }, 1000);
       try { document.dispatchEvent(new CustomEvent("katre:giris-bitti")); } catch (x) {}
     }, bekle || 0);
   }

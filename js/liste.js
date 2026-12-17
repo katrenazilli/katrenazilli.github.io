@@ -58,15 +58,20 @@
     rozet.querySelector(".liste-rozet-sayi").textContent = String(n);
     rozet.setAttribute("aria-label", "Listem, " + n + " ürün");
     rozet.classList.toggle("gorunur", n > 0);
+    root.classList.toggle("liste-dolu", n > 0);
     if (zipla && !azalt()) {
       rozet.classList.remove("zipla"); void rozet.offsetWidth; rozet.classList.add("zipla");
     }
   }
 
+  function birimEk(u) {
+    var b = u && u.fiyat && u.fiyat.birim;
+    return b && b !== "adet" ? " (" + b + ")" : "";
+  }
   // ---------- ürün penceresine "Listeme ekle" ----------
   function ekle(id) {
     liste[id] = Math.min(99, (liste[id] || 0) + 1);
-    yaz(); rozetGuncelle(true); bildir((urunler[id] ? urunler[id].ad : "Ürün") + " listene eklendi");
+    yaz(); rozetGuncelle(true); bildir((urunler[id] ? urunler[id].ad : "Ürün") + " listenize eklendi · siparişi kasada verin");
   }
   function panelDugmesi() {
     var alt = document.querySelector("#panel .panel-alt");
@@ -78,6 +83,7 @@
       for (var k in urunler) if (urunler[k].ad === ad) { sonUrun = k; break; }
     }
     if (!sonUrun || !urunler[sonUrun]) return;
+    if (urunler[sonUrun].fiyat && urunler[sonUrun].fiyat.yazi === "Siparişle") return; // özel pasta önceden, WhatsApp'tan
     var id = sonUrun;
     var d = el("button", "dugme dugme--cizgi dugme--tam liste-ekle");
     d.type = "button";
@@ -162,7 +168,7 @@
       var u = urunler[id], n = liste[id];
       var li = el("li", "liste-satir");
       var ad = el("div", "liste-ad");
-      ad.appendChild(el("span", "liste-ad-yazi", u.ad));
+      ad.appendChild(el("span", "liste-ad-yazi", u.ad + birimEk(u)));
       var t = el("span", "liste-tutar");
       if (fiyatli(u)) {
         toplam += u.fiyat.deger * n;
@@ -189,7 +195,7 @@
       sil.setAttribute("aria-label", u.ad + " listeden sil");
       eksi.addEventListener("click", function () { degis(id, -1); });
       arti.addEventListener("click", function () { degis(id, +1); });
-      sil.addEventListener("click", function () { delete liste[id]; yaz(); rozetGuncelle(false); ciz(); });
+      sil.addEventListener("click", function () { degis(id, -999); });
       ad2.appendChild(eksi); ad2.appendChild(sayi); ad2.appendChild(arti); ad2.appendChild(sil);
       li.appendChild(ad2);
       ul.appendChild(li);
@@ -198,7 +204,7 @@
 
     var tp = el("div", "liste-toplam");
     tp.appendChild(el("span", "liste-toplam-yazi", "Tahmini toplam"));
-    tp.appendChild(el("span", "liste-toplam-tutar", tl(toplam) + (sorulacak ? " +" : "")));
+    tp.appendChild(el("span", "liste-toplam-tutar", toplam ? tl(toplam) + (sorulacak ? " +" : "") : "Kasada"));
     ic.appendChild(tp);
     var notlar = [];
     if (sorulacak) notlar.push(sorulacak + " ürünün fiyatı kasada sorulacak; toplama eklenmedi.");
@@ -227,9 +233,11 @@
     sayfa.appendChild(ic);
   }
   function degis(id, d) {
+    var ic = sayfa && sayfa.querySelector(".liste-ic"), y = ic ? ic.scrollTop : 0;
     var n = (liste[id] || 0) + d;
     if (n <= 0) delete liste[id]; else liste[id] = Math.min(99, n);
     yaz(); rozetGuncelle(false); ciz();
+    ic = sayfa && sayfa.querySelector(".liste-ic"); if (ic) ic.scrollTop = y;
   }
 
   // ---------- kasaya göster: büyük, sade fiş ----------
@@ -241,16 +249,17 @@
     kasa.tabIndex = -1;
     var ic = el("div", "liste-kasa-ic");
     ic.appendChild(el("p", "liste-kasa-ust", "Katre · Listem"));
-    var toplam = 0, sorulacak = 0;
+    var toplam = 0, sorulacak = 0, ornekK = false;
     Object.keys(liste).forEach(function (id) {
       var u = urunler[id], n = liste[id];
       var r = el("div", "liste-kasa-satir");
       r.appendChild(el("span", "liste-kasa-adet", n + " ×"));
-      r.appendChild(el("span", "liste-kasa-ad", u.ad));
+      r.appendChild(el("span", "liste-kasa-ad", u.ad + birimEk(u)));
       ic.appendChild(r);
-      if (fiyatli(u)) toplam += u.fiyat.deger * n; else sorulacak++;
+      if (fiyatli(u)) { toplam += u.fiyat.deger * n; if (u.fiyat.tur === "ornek") ornekK = true; } else sorulacak++;
     });
-    ic.appendChild(el("p", "liste-kasa-toplam", "Tahmini " + tl(toplam) + (sorulacak ? " + sorulacak" : "")));
+    ic.appendChild(el("p", "liste-kasa-toplam", toplam ? "Tahmini " + tl(toplam) + (sorulacak ? " + sorulacak" : "") : "Fiyat kasada sorulacak"));
+    if (ornekK) ic.appendChild(el("p", "liste-kasa-not", "Örnek fiyatlarla; güncel fiyat kasadadır."));
     var geri = el("button", "dugme dugme--ana dugme--tam liste-kasa-geri", "Listeye dön");
     geri.type = "button";
     geri.addEventListener("click", kasaKapat);
@@ -291,7 +300,7 @@
     if (rozet) try { rozet.focus({ preventScroll: true }); } catch (e) {}
   }
   window.addEventListener("popstate", function () {
-    if (kasa) { kasaKapat(); }
+    if (kasa) { kasaKapat(); if (acik) { try { history.pushState({ katreListe: 1 }, ""); } catch (x) {} } return; }
     if (acik) kapat(true);
   });
 

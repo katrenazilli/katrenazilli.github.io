@@ -576,7 +576,8 @@
 .pencere-kutu,
 .oneri-kart,
 .tanitim-kart,
-.sonraki {
+.sonraki,
+.gkart {
   --yazi: var(--yuzey-yazi);
   --yazi-soluk: var(--yuzey-soluk);
   --vurgu: var(--yuzey-vurgu);
@@ -3158,3 +3159,7 @@ html.ekran-surukleniyor .ekran-kutu {
 .gkart-d--ince { background: transparent; color: var(--vurgu); border: 1.5px solid var(--cizgi-guclu); box-shadow: none; }
 .gkart-d:active { transform: scale(.97); }
 .gkart-ikon { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 17.12 denetim: fiyatlarda "3o TL" gibi eski stil rakam olmasın */
+html { font-variant-numeric: lining-nums; }
+.gkart-bos { color: rgba(128, 128, 128, .35); }

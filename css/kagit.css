@@ -29,7 +29,7 @@
 /* ---------- Kâğıt pencere ---------- */
 .kagit {
   position: fixed;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0;
   z-index: 65;
   display: flex;
   align-items: center;
@@ -41,7 +41,7 @@ html.kagit-acik, html.kagit-acik body { overflow: hidden; }
 
 .kagit-ort {
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0;
   background: rgba(var(--ort-rgb, 30, 20, 16), .62);
   opacity: 0;
   transition: opacity 380ms ease;
@@ -175,7 +175,7 @@ html.kagit-acik, html.kagit-acik body { overflow: hidden; }
   white-space: nowrap;
   color: #2E2220;
 }
-.kagit-fiyat--yok { color: #A68470; font-weight: 500; }
+.kagit-fiyat--yok { color: #7E5A47; font-weight: 500; }
 .kagit-yildiz { font-family: var(--sans); font-size: .7em; color: #A68470; margin-left: 1px; }
 
 .kagit-alt {
@@ -210,7 +210,7 @@ html.kagit-acik, html.kagit-acik body { overflow: hidden; }
 [data-tema="anneler"] .acilis-gorsel::after {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0;
   background-position: 50% 42%;
   background-size: cover;
   background-repeat: no-repeat;
@@ -332,3 +332,15 @@ html.giris .acilis-yer, html.giris .acilis .durum { opacity: 0; transform: trans
   margin-right: 4px;
 }
 .kagit-satir--foto .kagit-nokta { align-self: center; margin-bottom: 0; }
+
+/* 17.12 denetim: dar ekranda uzun ad + "sorun" yazısı satırı taşırıyordu */
+.kagit-satir--foto .kagit-ad { min-width: 0; overflow-wrap: anywhere; }
+.kagit-satir--foto .kagit-fiyat--yok { white-space: normal; text-align: right; max-width: 38%; line-height: 1.15; }
+@media (max-width: 370px) { .kagit-foto { width: 44px; height: 44px; } }
+
+/* 17.12 denetim: açılış kısalırken (~1 sn) içerik parmağın altına kayıp yanlış karta dokunulmasın */
+html.giris-gecis #ana > .icerik { pointer-events: none; }
+.kagit-foto--harf { display: inline-flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1.35rem; color: var(--bakir-acik, #B9785A); background: #fbf3ea; }
+.kagit-atif { font-size: .72rem; line-height: 1.4; opacity: .75; }
+.kagit-birim { font-family: var(--sans); font-weight: 500; font-size: .68rem; color: #6E5A50; letter-spacing: 0; }
+.urun .fiyat-sor { white-space: normal; display: block; max-width: 7em; text-align: right; line-height: 1.2; }

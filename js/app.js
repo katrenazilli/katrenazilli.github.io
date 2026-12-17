@@ -518,7 +518,7 @@
     var yildiz = u.etiket === "yildiz", mevsim = u.mevsim === true;
     if (!yildiz && !mevsim) return null;
     var k = el(etiket, "urun-etiketler");
-    if (yildiz) k.appendChild(el("span", "etiket etiket--yildiz", "Vitrinin yıldızı"));
+    if (yildiz) k.appendChild(el("span", "etiket etiket--yildiz", "Öne çıkan"));
     if (mevsim) k.appendChild(el("span", "etiket etiket--mevsim", "Mevsimlik"));
     return k;
   }
@@ -952,6 +952,7 @@
     }
 
     if (k.adres) kok.appendChild(el("address", "adres", k.adres));
+    if (k.telefon) kok.appendChild(el("p", "adres ziyaret-tel", "Tel: " + k.telefon));
 
     // Üç eşit düğme
     var yolUrl = k.yol_tarifi_url || (k.adres ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(k.adres) : "");
@@ -1174,7 +1175,7 @@
       kok.appendChild(logoYazi());
     }
 
-    kok.appendChild(el("p", "alt-ad", adTam() + (k.kurulus ? " · " + k.kurulus : "")));
+    kok.appendChild(el("p", "alt-ad", adTam() + (k.kurulus ? " · " + k.kurulus + "'dan beri" : "")));
     if (k.instagram_url) {
       var a = disLink(el("a", "alt-insta"));
       a.href = k.instagram_url;
@@ -1788,7 +1789,7 @@
         else odakTuzagi(e, k);
         return;
       }
-      if (root.classList.contains("kagit-acik")) return; // kâğıt menü kendisi yönetir
+      if (root.classList.contains("kagit-acik") || root.classList.contains("liste-acik")) return; // kâğıt menü ve Listem kendileri yönetir
       if (ekranAcik && ekranKutu) {
         if (esc) { e.preventDefault(); ekranKapat(); }
         else odakTuzagi(e, { kutu: ekranKutu });
@@ -1872,7 +1873,7 @@
     ad.id = "panel-baslik";
     gv.appendChild(ad);
     if (u.aciklama) gv.appendChild(el("p", "panel-aciklama", u.aciklama));
-    if (fiyatVar(u.fiyat)) gv.appendChild(fiyatYap(u.fiyat, "fiyat--satir fiyat--buyuk panel-fiyat"));
+    gv.appendChild(fiyatYap(u.fiyat, "fiyat--satir fiyat--buyuk panel-fiyat"));
 
     gv.appendChild(besinKutusu(u));
 

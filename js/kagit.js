@@ -9,7 +9,7 @@
   if (!V || !V.urunler || !V.bolumler) return;
 
   var root = document.documentElement;
-  var kap = null, yaprak = null, acanDugme = null, gecmisVar = false, acik = false;
+  var kap = null, yaprak = null, acanDugme = null, gecmisVar = false, acik = false, sonKaydir = 0;
 
   function el(etiket, sinif, metin) {
     var e = document.createElement(etiket);
@@ -86,12 +86,19 @@
           r.addEventListener("error", function () { r.remove(); });
           d.appendChild(r);
           d.classList.add("kagit-satir--foto");
+        } else if (V.urunler.some(function (x) { return x.gorsel; })) {
+          /* fotoğrafı olmayan ürün: hizayı bozmamak için baş harfli sade daire */
+          var bh = el("span", "kagit-foto kagit-foto--harf", (u.ad || "").charAt(0));
+          bh.setAttribute("aria-hidden", "true");
+          d.appendChild(bh);
+          d.classList.add("kagit-satir--foto");
         }
         d.appendChild(el("span", "kagit-ad", u.ad));
         d.appendChild(el("span", "kagit-nokta"));
         var f = el("span", "kagit-fiyat");
         if (u.fiyat && u.fiyat.deger != null && u.fiyat.deger !== "") {
           f.textContent = tl(u.fiyat.deger);
+          if (u.fiyat.birim && u.fiyat.birim !== "adet") f.appendChild(el("span", "kagit-birim", " / " + u.fiyat.birim));
           if (u.fiyat.tur === "ornek") {
             ornekVar = true;
             var y = el("sup", "kagit-yildiz", "*");
@@ -114,6 +121,7 @@
     var alt = el("footer", "kagit-alt");
     if (ornekVar) alt.appendChild(el("p", "", "* " + (n.fiyat_notu || "Örnek fiyat")));
     if (n.yasal) alt.appendChild(el("p", "", n.yasal));
+    if (n.atif) alt.appendChild(el("p", "kagit-atif", n.atif));
     var saat = saatYazi();
     if (saat) alt.appendChild(el("p", "kagit-saat", saat));
     if (k.adres) alt.appendChild(el("p", "", k.adres));
@@ -151,7 +159,8 @@
     acanDugme = dugme || null;
     kap.hidden = false;
     root.classList.add("kagit-acik");
-    yaprak.querySelector(".kagit-ic").scrollTop = 0;
+    yaprak.querySelector(".kagit-ic").scrollTop = sonKaydir || 0;
+    sonKaydir = 0;
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         kap.classList.add("acik");
@@ -183,6 +192,8 @@
   }
 
   function urunAc(id) {
+    var ic = kap && kap.querySelector(".kagit-ic");
+    sonKaydir = ic ? ic.scrollTop : 0;
     kapat();
     if (window.Katre && typeof Katre.panelAc === "function") {
       setTimeout(function () { Katre.panelAc(id); }, 380);
