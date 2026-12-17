@@ -76,6 +76,17 @@
         var d = el("button", "kagit-satir");
         d.type = "button";
         d.setAttribute("data-urun", u.id);
+        if (u.gorsel) {
+          var r = el("img", "kagit-foto");
+          r.alt = "";
+          r.loading = "lazy";
+          r.decoding = "async";
+          r.width = 50; r.height = 50;
+          r.src = u.gorsel + "-240.webp";
+          r.addEventListener("error", function () { r.remove(); });
+          d.appendChild(r);
+          d.classList.add("kagit-satir--foto");
+        }
         d.appendChild(el("span", "kagit-ad", u.ad));
         d.appendChild(el("span", "kagit-nokta"));
         var f = el("span", "kagit-fiyat");

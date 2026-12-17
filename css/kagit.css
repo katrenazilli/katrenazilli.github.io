@@ -317,3 +317,18 @@ html.giris #ana > .icerik, html.giris #ana > .alt-bilgi { opacity: 0; transform:
 /* Açılışta yer adı ve "açık/kapalı" yazısı damladan sonra gelir */
 .acilis-yer, .acilis .durum { transition: opacity 600ms ease 150ms, transform 700ms var(--egri, ease) 150ms; }
 html.giris .acilis-yer, html.giris .acilis .durum { opacity: 0; transform: translateY(8px); }
+
+/* 17.12: kâğıt menüde ürün başına küçük yuvarlak fotoğraf (Nassila'dan bir tık küçük) */
+.kagit-satir--foto { align-items: center; padding: 6px 0; }
+.kagit-foto {
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(143, 79, 50, .35);
+  padding: 2px;
+  background: #fffaf3;
+  margin-right: 4px;
+}
+.kagit-satir--foto .kagit-nokta { align-self: center; margin-bottom: 0; }
