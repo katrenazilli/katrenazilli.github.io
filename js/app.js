@@ -1085,8 +1085,65 @@
       ul.appendChild(li);
     });
     kok.appendChild(ul);
+    googleKartKur(kok, k);
     kok.hidden = false;
   }
+
+  /* 17.12: ana sayfada görünür Google yorum kartı (oku / yorum yap) */
+  function googleKartKur(kok, k) {
+    if (!sayiMi(k.google_puan) || !(k.yorum_yaz_url || k.yorumlari_gor_url)) return;
+    var NS = "http://www.w3.org/2000/svg";
+    function ikon(d, sinif) {
+      var s = document.createElementNS(NS, "svg");
+      s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true");
+      s.setAttribute("class", sinif);
+      d.forEach(function (x) {
+        var p = document.createElementNS(NS, "path");
+        p.setAttribute("d", x[0]); if (x[1]) p.setAttribute("fill", x[1]);
+        s.appendChild(p);
+      });
+      return s;
+    }
+    var G = [["M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z", "#4285F4"],
+      ["M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z", "#34A853"],
+      ["M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z", "#FBBC05"],
+      ["M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z", "#EA4335"]];
+    var kart = el("div", "gkart");
+    var et = el("p", "gkart-etiket");
+    et.appendChild(ikon(G, "gkart-g"));
+    et.appendChild(document.createTextNode("Google yorumları"));
+    kart.appendChild(et);
+    var ust = el("div", "gkart-ust");
+    ust.appendChild(el("span", "gkart-puan", sayi(k.google_puan)));
+    var sag = el("span", "gkart-sag");
+    var yl = el("span", "gkart-yildiz");
+    yl.setAttribute("role", "img");
+    yl.setAttribute("aria-label", "5 üzerinden " + sayi(k.google_puan));
+    var dolu = el("span", "gkart-dolu", "★★★★★");
+    dolu.style.width = (Math.max(0, Math.min(5, Number(k.google_puan))) / 5 * 100) + "%";
+    yl.appendChild(el("span", "gkart-bos", "★★★★★"));
+    yl.appendChild(dolu);
+    sag.appendChild(yl);
+    sag.appendChild(el("span", "gkart-alt", sayiMi(k.yorum_sayisi) ? sayi(k.yorum_sayisi) + " misafir yorumu" : "Misafir yorumları"));
+    ust.appendChild(sag);
+    kart.appendChild(ust);
+    kart.appendChild(el("p", "gkart-not", "Bizi ziyaret ettiyseniz, bir yorumunuz bize çok şey katar."));
+    var dg = el("div", "gkart-dugmeler");
+    var GOZ = [["M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"], ["M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"]];
+    var KALEM = [["M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"], ["M13.5 6.5l4 4"]];
+    [[k.yorumlari_gor_url, "Yorumları oku", "gkart-d gkart-d--ince", GOZ], [k.yorum_yaz_url, "Yorum yap", "gkart-d", KALEM]].forEach(function (x) {
+      if (!x[0]) return;
+      var a = el("a", x[2]);
+      a.href = x[0]; a.target = "_blank"; a.rel = "noopener";
+      a.appendChild(ikon(x[3], "gkart-ikon"));
+      a.appendChild(document.createTextNode(x[1]));
+      dg.appendChild(a);
+    });
+    kart.appendChild(dg);
+    izle(kart, 120);
+    kok.appendChild(kart);
+  }
+
 
   /* ------------------------------------------------------------------------
      13. I. Alt bilgi

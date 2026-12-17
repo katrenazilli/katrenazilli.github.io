@@ -3133,3 +3133,28 @@ html.ekran-surukleniyor .ekran-kutu {
     transition: none;
   }
 }
+
+/* 17.12: ana sayfa Google yorum kartı */
+.gkart {
+  position: relative; overflow: hidden;
+  margin: 20px 0 4px; padding: 18px 18px 16px;
+  border: 1px solid var(--cizgi); border-radius: 20px;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(var(--altin-rgb), .14), transparent 60%), var(--yuzey);
+  box-shadow: 0 14px 30px -24px rgba(var(--golge-rgb), .65);
+}
+.gkart::before { content: ""; position: absolute; left: 18px; right: 18px; top: 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--ince-altin), transparent); opacity: .7; }
+.gkart-etiket { display: flex; align-items: center; gap: 7px; margin: 0 0 12px; font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--yazi-soluk); }
+.gkart-g { width: 16px; height: 16px; flex: none; }
+.gkart-ust { display: flex; align-items: center; gap: 14px; }
+.gkart-puan { font-family: var(--serif); font-size: 3rem; font-weight: 600; line-height: .9; color: var(--yazi); }
+.gkart-sag { display: flex; flex-direction: column; gap: 5px; }
+.gkart-yildiz { position: relative; display: inline-block; font-size: 1.3rem; letter-spacing: 3px; line-height: 1; }
+.gkart-bos { color: var(--cizgi-guclu); }
+.gkart-dolu { position: absolute; left: 0; top: 0; overflow: hidden; white-space: nowrap; color: var(--ince-altin); }
+.gkart-alt { font-size: .9rem; color: var(--yazi-soluk); }
+.gkart-not { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed var(--cizgi); font-family: var(--serif); font-style: italic; font-size: 1.05rem; line-height: 1.35; color: var(--yazi-soluk); }
+.gkart-dugmeler { display: flex; gap: 10px; margin-top: 14px; }
+.gkart-d { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; border-radius: 999px; background: var(--dugme-zemin); color: var(--dugme-yazi); font-weight: 600; font-size: .95rem; text-decoration: none; box-shadow: 0 8px 18px -12px rgba(var(--golge-rgb), .7); -webkit-tap-highlight-color: transparent; transition: transform .15s ease; }
+.gkart-d--ince { background: transparent; color: var(--vurgu); border: 1.5px solid var(--cizgi-guclu); box-shadow: none; }
+.gkart-d:active { transform: scale(.97); }
+.gkart-ikon { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
