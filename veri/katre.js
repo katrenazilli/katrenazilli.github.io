@@ -13,7 +13,7 @@ window.KATRE = {
   "instagram_url": "https://www.instagram.com/katrenazilli/",
   "yol_tarifi_url": "https://www.google.com/maps/dir/?api=1&destination=37.9159116,28.3261576&destination_place_id=ChIJJz57IcG4uBQRYzZCEE9S4mQ",
   "yorum_yaz_url": "https://search.google.com/local/writereview?placeid=ChIJJz57IcG4uBQRYzZCEE9S4mQ",
-  "yorumlari_gor_url": "https://search.google.com/local/reviews?placeid=ChIJJz57IcG4uBQRYzZCEE9S4mQ",
+  "yorumlari_gor_url": "https://www.google.com/maps/search/?api=1&query=Katre%20Butik%20Pastane%20Nazilli&query_place_id=ChIJJz57IcG4uBQRYzZCEE9S4mQ",
   "google_puan": 4.2,
   "yorum_sayisi": 198,
   "logo": "img/logo",

@@ -1031,14 +1031,15 @@
       var kap = el("div", "pencere-dugmeler");
       if (dugmeler.length === 1) kap.style.gridTemplateColumns = "minmax(0, 1fr)";
       dugmeler.forEach(function (d) {
-        var a = disLink(el("a", "dugme dugme--cizgi dugme--esit", d.ad));
+        var a = el("a", "dugme dugme--cizgi dugme--esit", d.ad);
+        if (d.href.indexOf("google.") < 0) disLink(a);
         a.href = d.href;
         kap.appendChild(a);
       });
       ic.appendChild(kap);
     }
     if (k.yorumlari_gor_url) {
-      var m = disLink(el("a", "metin-baglanti", "Yorumları oku"));
+      var m = el("a", "metin-baglanti", "Yorumları oku");
       m.href = k.yorumlari_gor_url;
       ic.appendChild(m);
     }
@@ -1135,7 +1136,7 @@
     [[k.yorumlari_gor_url, "Yorumları oku", "gkart-d gkart-d--ince", GOZ], [k.yorum_yaz_url, "Yorum yap", "gkart-d", KALEM]].forEach(function (x) {
       if (!x[0]) return;
       var a = el("a", x[2]);
-      a.href = x[0]; a.target = "_blank"; a.rel = "noopener";
+      a.href = x[0]; a.rel = "noopener";
       a.appendChild(ikon(x[3], "gkart-ikon"));
       a.appendChild(document.createTextNode(x[1]));
       dg.appendChild(a);
