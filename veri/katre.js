@@ -473,7 +473,7 @@ window.KATRE = {
     "tur": "ornek",
     "birim": "porsiyon"
    },
-   "gorsel": null,
+   "gorsel": "img/urun/kiymali-borek",
    "etiket": null,
    "besin": {
     "porsiyon": "1 dilim (yaklaşık 150 g)",
@@ -1144,7 +1144,7 @@ window.KATRE = {
   "ornek_fiyat": "Örnek fiyat",
   "fiyat_notu": "Fiyatlar örnektir; işletmenin güncel fiyatlarıyla değişecektir.",
   "yasal": "Basılı fiyat listesi ve içerik/alerjen bilgisi isteyen misafirimize verilir.",
-  "atif": "Bazı fotoğraflar temsilîdir. Wikimedia Commons: E4024, Samizambak, JIP, Nevit Dilmen, Mitchellhobbs (CC BY-SA); Evian Pepper (kamu malı); Andy Li (CC0)."
+  "atif": "Bazı fotoğraflar temsilîdir. Wikimedia Commons: E4024, Samizambak, JIP, Nevit Dilmen, Mitchellhobbs, Silar (CC BY-SA); Evian Pepper (kamu malı); Andy Li (CC0)."
  },
  "temalar": {
   "yilbasi": {
